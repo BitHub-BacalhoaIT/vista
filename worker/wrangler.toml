@@ -1,0 +1,20 @@
+name = "vista-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://bithub-bacalhoait.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vista-db"
+database_id = "REPLACE_WITH_D1_ID"
+migrations_dir = "migrations"
+
+[[kv_namespaces]]
+binding = "BLOBS"
+id = "REPLACE_WITH_KV_ID"
+
+[triggers]
+crons = ["17 3 * * *"]
