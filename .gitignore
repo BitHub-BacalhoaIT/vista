@@ -2,3 +2,5 @@ node_modules/
 .wrangler/
 .dev.vars
 worker/s.json
+# gerado em cada publicação; a cópia local é só para testes
+/config.js

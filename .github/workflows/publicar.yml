@@ -102,6 +102,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html vista-backend.js _site/
+          cp -r img _site/
           echo "window.VISTA_API = \"${{ needs.api.outputs.url }}\";" > _site/config.js
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
