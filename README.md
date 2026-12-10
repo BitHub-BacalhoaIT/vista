@@ -11,11 +11,12 @@ Site do VISTA (Bacalhôa), aberto a qualquer pessoa, sem conta Claude.
 O site é o mesmo do artefacto "VISTA Editions". As únicas alterações ao código original são:
 1. carregar `config.js` e `vista-backend.js`, que fazem a ligação aos dados no Cloudflare;
 2. os endereços das imagens apontam para a API (`api.img` usa `window.VISTA_BLOB`, e a cópia pública das imagens vai buscá-las com `api.img`);
-3. o link de partilha usa o endereço do próprio site (`SHARE_BASE = ""`).
+3. o link de partilha usa o endereço do próprio site (`SHARE_BASE = ""`);
+4. a imagem usada para desenhar o rótulo na página de uma fotografia é carregada com `img.crossOrigin = "anonymous"`. As imagens vêm da API, que está noutro endereço; sem isto, o browser bloqueia os downloads do rótulo (PNG, PDF e Stories).
 
 Ficheiros publicados no site: `index.html`, `vista-backend.js`, a pasta `img/` (imagens fixas da página) e o `config.js`, gerado em cada publicação. Um ficheiro novo só chega ao site se for acrescentado ao passo "Preparar o site" do workflow.
 
-**Para publicar uma nova versão exportada do artefacto:** substituir o `index.html` e a pasta `img/` pelos do zip e voltar a aplicar as 3 alterações acima. Testar localmente antes de enviar para `main`.
+**Para publicar uma nova versão exportada do artefacto:** substituir o `index.html` e a pasta `img/` pelos do zip e voltar a aplicar as 4 alterações acima. Testar localmente antes de enviar para `main`.
 
 A tradução automática das edições (que usava o Claude) não está disponível; as traduções escrevem-se à mão no formulário.
 

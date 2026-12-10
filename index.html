@@ -2901,7 +2901,7 @@ const vPost = {
       ${own ? ownControls(own) : ""}`;
     $("#back").onclick = e => { if (history.length > 1 && S.lastNav) { e.preventDefault(); history.back(); } };
     // label
-    const img = new Image(); img.decoding = "async";
+    const img = new Image(); img.decoding = "async"; img.crossOrigin = "anonymous";
     const lo = { title: P_.title, name: P_.name, code: P_.code || codeOf(P_.id), template: P_.template || "eye", lang: LANG };
     img.onload = () => { lo.img = img; LBL.render($("#lbl"), lo, 700); };
     img.onerror = () => LBL.render($("#lbl"), lo, 700);
